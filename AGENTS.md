@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## SmartMess architecture
+
+- Keep student, mess-staff, and admin screens under the `_authenticated` route layout; public registration and first-admin setup stay top-level so account access and session handling remain consistent.
+- Enforce booking capacity, duplicate bookings, QR entry, and recorded payments in PostgreSQL functions as well as the UI because direct client checks cannot prevent races or bypasses.
+- Keep the app as one responsive TanStack Start installation with role-aware navigation rather than separate student, staff, and admin applications.
