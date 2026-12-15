@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { useRealtime } from "@/hooks/use-realtime";
-import { bookingQrValue, formatMoney, getBatchWindow, mealLabel, studentQrValue, type BookingWithSchedule } from "@/lib/mess";
+import { bookingQrValue, formatMoney, getBatchWindow, hasMealSchedule, mealLabel, studentQrValue, type BookingWithSchedule } from "@/lib/mess";
 import { PageHeader, EmptyState, StatusBadge } from "@/components/PageElements";
 import { QrCode } from "@/components/QrCode";
 import { Button } from "@/components/ui/button";
@@ -33,7 +33,7 @@ function BookingsPage() {
   } });
   useRealtime(queryKey, ["bookings"], user?.id);
   const today = format(new Date(), "yyyy-MM-dd");
-  const filtered = bookings.filter((item) => tab === "upcoming" ? item.meal_schedules!.service_date >= today && item.status !== "cancelled" : item.meal_schedules!.service_date < today || item.status === "cancelled");
+  const filtered = bookings.filter(hasMealSchedule).filter((item) => tab === "upcoming" ? item.meal_schedules.service_date >= today && item.status !== "cancelled" : item.meal_schedules.service_date < today || item.status === "cancelled");
   const cancel = async (id: string) => {
     const { error } = await supabase.rpc("cancel_meal_booking", { p_booking_id: id });
     if (error) { toast.error(error.message); return; }

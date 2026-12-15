@@ -6,7 +6,7 @@ import { ArrowRight, BadgeIndianRupee, BookOpen, CalendarDays, CheckCircle2, Cli
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { useRealtime } from "@/hooks/use-realtime";
-import { formatMoney, getBatchWindow, mealLabel, type BookingWithDetails, type BookingWithSchedule, type EntryLog, type Profile } from "@/lib/mess";
+import { formatMoney, getBatchWindow, hasMealSchedule, mealLabel, type BookingWithDetails, type BookingWithSchedule } from "@/lib/mess";
 import { PageHeader, StatCard, EmptyState, StatusBadge } from "@/components/PageElements";
 import { QrCode } from "@/components/QrCode";
 import { bookingQrValue } from "@/lib/mess";
@@ -41,7 +41,7 @@ function StudentDashboard() {
     },
   });
   useRealtime(queryKey, ["bookings", "meal_schedules", "payments"], user?.id);
-  const active = bookings.filter((item) => item.status !== "cancelled");
+  const active = bookings.filter((item) => item.status !== "cancelled" && hasMealSchedule(item));
   const upcoming = active.filter((item) => item.meal_schedules && item.meal_schedules.service_date >= today).sort((a, b) => a.meal_schedules!.starts_at.localeCompare(b.meal_schedules!.starts_at))[0];
   const month = format(new Date(), "yyyy-MM");
   const monthBookings = active.filter((item) => item.meal_schedules?.service_date.startsWith(month));

@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { availableSeats, bookingAmount, bookingQrValue, getBatchWindow, isBookingWindowOpen, requiredBatchCount } from "@/lib/mess";
+import { availableSeats, bookingAmount, bookingQrValue, getBatchWindow, hasMealSchedule, isBookingWindowOpen, requiredBatchCount } from "@/lib/mess";
 
 describe("SmartMess business rules", () => {
+  it("excludes bookings whose meal schedule is unavailable", () => {
+    const schedule = { meal_type: "lunch" } as never;
+    expect(hasMealSchedule({ meal_schedules: null })).toBe(false);
+    expect(hasMealSchedule({ meal_schedules: schedule })).toBe(true);
+  });
+
   it("divides 150 students into three batches of 50", () => {
     expect(requiredBatchCount(150, 50)).toBe(3);
   });

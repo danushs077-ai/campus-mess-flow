@@ -13,6 +13,12 @@ export type AppNotification = Database["public"]["Tables"]["notifications"]["Row
 export type BookingWithSchedule = Booking & { meal_schedules: MealSchedule | null };
 export type BookingWithDetails = BookingWithSchedule & { profiles: Profile | null };
 
+export function hasMealSchedule<T extends { meal_schedules: MealSchedule | null }>(
+  booking: T,
+): booking is T & { meal_schedules: MealSchedule } {
+  return booking.meal_schedules !== null;
+}
+
 export const MEALS: Array<{ value: MealType; label: string; icon: string }> = [
   { value: "breakfast", label: "Breakfast", icon: "Sunrise" },
   { value: "lunch", label: "Lunch", icon: "Sun" },
